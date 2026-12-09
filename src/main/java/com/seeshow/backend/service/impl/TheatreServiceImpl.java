@@ -33,7 +33,7 @@ public class TheatreServiceImpl implements TheatreService {
 
     @Override
     public List<TheatreResponse> getAllTheatres(){
-        return theatreRepository.findAll()
+        return theatreRepository.findAllByActiveTrue()
                 .stream()
                 .map(this::mapToResponse)
                 .toList();
@@ -41,8 +41,8 @@ public class TheatreServiceImpl implements TheatreService {
 
     @Override
     public TheatreResponse getTheatreById(Long id){
-        Theatre theatre = theatreRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Theatre not found with id: " + id));
+        Theatre theatre = theatreRepository.findByIdAndActiveTrue(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Active theatre not found with id: " + id));
 
         return mapToResponse(theatre);
     }

@@ -9,12 +9,11 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@Controller
+@RestController
 @RequestMapping("/api/theatres")
 @RequiredArgsConstructor
 public class TheatreController {
@@ -34,26 +33,14 @@ public class TheatreController {
     @GetMapping
     public ResponseEntity<List<TheatreResponse>> getAllTheatres(){
 
-        List<TheatreResponse> theatres = theatreService.getAllTheatres()
-                .stream()
-                .filter(TheatreResponse::active)
-                .toList();
-
-        return ResponseEntity.ok(theatres);
+        return ResponseEntity.ok(theatreService.getAllTheatres());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<TheatreResponse> getTheatreById(
             @PathVariable Long id) {
 
-        TheatreResponse theatre = theatreService.getTheatreById(id);
-
-        if (!theatre.active()) {
-            throw new com.seeshow.backend.exception.ResourceNotFoundException(
-                    "Theatre not found with id: " + id);
-        }
-
-        return ResponseEntity.ok(theatre);
+        return ResponseEntity.ok(theatreService.getTheatreById(id));
 
     }
 
