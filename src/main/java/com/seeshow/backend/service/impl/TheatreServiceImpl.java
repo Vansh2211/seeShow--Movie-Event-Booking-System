@@ -7,6 +7,8 @@ import com.seeshow.backend.exception.ResourceNotFoundException;
 import com.seeshow.backend.repository.TheatreRepository;
 import com.seeshow.backend.service.TheatreService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -32,11 +34,28 @@ public class TheatreServiceImpl implements TheatreService {
     }
 
     @Override
-    public List<TheatreResponse> getAllTheatres(){
-        return theatreRepository.findAllByActiveTrue()
-                .stream()
-                .map(this::mapToResponse)
-                .toList();
+    public Page<TheatreResponse> getAllTheatres(
+            String city,
+            Pageable pageable
+    ){
+
+        Page<Theatre> theatres;
+
+        if (city != null && !city.isBlank()) {
+
+            theatres = theatreRepository
+                    .findAllByActiveTrueAndCityIgnoreCase(
+                            city.trim(),
+                            pageable
+                    );
+
+        } else {
+
+            theatres = theatreRepository
+                    .findAllByActiveTrue(pageable);
+        }
+
+        return theatres.map(this::mapToResponse);
     }
 
     @Override
