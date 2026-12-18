@@ -9,13 +9,13 @@ import lombok.Setter;
 @Table(name = "screens")
 @Getter
 @Setter
-public class Screen {
+public class Screen extends BaseEntity {
 
     @Column(nullable = false, length = 100)
     private String name;
 
     @Column(nullable = false)
-    private String totalSeats;
+    private Integer totalSeats;
 
     @Column(nullable = false, length = 50)
     private String screenType;
